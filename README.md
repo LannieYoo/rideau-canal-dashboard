@@ -154,7 +154,7 @@ These steps use the Azure portal. The code must be in a GitHub repository first.
 
 3. Open Deployment Center. Choose GitHub as the source, then this repository and the `main` branch, and select Save. App Service adds a workflow file to the repository.
 
-4. Open the Actions tab of the repository and wait until the workflow run is finished. GitHub Actions builds the app and deploys it to the web app.
+4. Open the Actions tab of the repository and wait until the workflow run is finished. GitHub Actions sends the code to the web app, and App Service runs `npm install` during the deployment.
 
 5. Open `https://<web-app-name>.azurewebsites.net`.
 
@@ -169,6 +169,7 @@ Configuration settings on App Service:
 | `COSMOS_KEY` | Read-only key of the account | The dashboard only reads data |
 | `COSMOS_DATABASE` | `RideauCanalDB` | Database name |
 | `COSMOS_CONTAINER` | `SensorAggregations` | Container name |
+| `SCM_DO_BUILD_DURING_DEPLOYMENT` | `true` | App Service runs `npm install` during the deployment |
 | `PORT` | Not set | App Service sets it, and `server.js` listens on `process.env.PORT` |
 
 ## Dashboard Features
@@ -205,6 +206,6 @@ Configuration settings on App Service:
 | The page shows "Could not load new data" | The server could not read Cosmos DB. Check `COSMOS_ENDPOINT` and `COSMOS_KEY` in `.env` or in the App Service app settings. |
 | The charts have only a few points | The charts show the last hour. Run the simulator for one hour to fill them. |
 | The banner says there is no new data in the last 10 minutes | The Stream Analytics job is stopped, or the simulator is not sending. |
-| `Cannot find module 'express'` on App Service | The deployment did not finish. Check the workflow run in the Actions tab of the repository and run it again. |
-| The app does not start on App Service | Check that the runtime stack is Node 22 LTS and that the four Cosmos DB app settings are there. |
+| `Cannot find module 'express'` on App Service | The packages were not installed. Add the app setting `SCM_DO_BUILD_DURING_DEPLOYMENT` with the value `true` and run the workflow again. |
+| The app does not start on App Service | Check that the runtime stack is Node 22 LTS and that the app settings in the table are there. |
 | The first page load on App Service is slow | The free plan stops the app when it is not used. Wait about 30 seconds and reload. |
