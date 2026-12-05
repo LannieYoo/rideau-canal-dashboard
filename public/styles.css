@@ -1,0 +1,205 @@
+/* Rideau Canal Skateway dashboard styles */
+
+:root {
+  color-scheme: light;
+  --page: #f4f6f8;
+  --surface: #ffffff;
+  --text: #191919;
+  --text-secondary: #595959;
+  --border: #d9dde2;
+  /* Safety status colours (always shown together with an icon and a word) */
+  --safe: #0aac23;
+  --safe-bg: #e6f6e9;
+  --caution: #fbb315;
+  --caution-bg: #fff5d9;
+  --unsafe: #dc3c3d;
+  --unsafe-bg: #fde8e8;
+  --none: #8a8f98;
+  --none-bg: #eef0f2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--page);
+  color: var(--text);
+  line-height: 1.4;
+}
+
+header {
+  background: #12344d;
+  color: #ffffff;
+  /* same left and right edge as the main content (max width 1200px) */
+  padding: 16px max(24px, calc((100% - 1200px) / 2 + 24px));
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: #d5e2ec;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 24px;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin: 20px 0 10px;
+}
+
+h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* ---------- Status colours (used by the banner and the cards) ---------- */
+.status-safe    { --status: var(--safe);    --status-bg: var(--safe-bg); }
+.status-caution { --status: var(--caution); --status-bg: var(--caution-bg); }
+.status-unsafe  { --status: var(--unsafe);  --status-bg: var(--unsafe-bg); }
+.status-none,
+.status-no-data { --status: var(--none);    --status-bg: var(--none-bg); }
+
+/* ---------- Overall status banner ---------- */
+.overall {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: var(--status-bg);
+  border: 1px solid var(--border);
+  border-left: 10px solid var(--status);
+  border-radius: 8px;
+  padding: 14px 18px;
+}
+
+.overall h2 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.overall-text {
+  margin: 2px 0;
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+
+.overall-detail,
+.refresh-info p {
+  margin: 2px 0;
+  color: var(--text-secondary);
+}
+
+.refresh-info {
+  text-align: right;
+}
+
+.error-message {
+  background: var(--unsafe-bg);
+  border: 1px solid var(--unsafe);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+/* ---------- Location cards ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 6px solid var(--status);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-header h3 {
+  font-size: 1.2rem;
+}
+
+.badge {
+  background: var(--status-bg);
+  border: 2px solid var(--status);
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.card dl {
+  margin: 12px 0 8px;
+}
+
+.card dt {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.card dd {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.card dd small {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.card-footer {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* ---------- Charts ---------- */
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+.chart-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.chart-area {
+  position: relative;
+  height: 280px;
+  margin-top: 8px;
+}
+
+footer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 20px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rideau Canal Skateway - Ice Monitoring Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Chart.js draws the two line charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Rideau Canal Skateway</h1>
+    <p class="subtitle">Real-time ice monitoring dashboard</p>
+  </header>
+
+  <main>
+    <!-- Overall system status: worst status of the three locations -->
+    <section id="overall" class="overall status-none" aria-live="polite">
+      <div>
+        <h2>Overall system status</h2>
+        <p id="overall-text" class="overall-text">Loading...</p>
+        <p id="overall-detail" class="overall-detail"></p>
+      </div>
+      <div class="refresh-info">
+        <p>Last updated: <strong id="last-updated">-</strong></p>
+        <p>Auto-refresh every 30 seconds. Next refresh in <strong id="countdown">30</strong> s</p>
+      </div>
+    </section>
+
+    <!-- Shown only when the page cannot get data from the server -->
+    <p id="error-message" class="error-message" role="alert" hidden></p>
+
+    <!-- One card per location; app.js fills this in -->
+    <section aria-labelledby="cards-title">
+      <h2 id="cards-title">Current conditions (latest 5-minute summary)</h2>
+      <div id="cards" class="cards"></div>
+    </section>
+
+    <!-- Trend charts for the last hour -->
+    <section aria-labelledby="charts-title">
+      <h2 id="charts-title">Last hour</h2>
+      <div class="charts">
+        <div class="chart-box">
+          <h3>Average ice thickness (cm)</h3>
+          <div class="chart-area">
+            <canvas id="ice-chart" role="img" aria-label="Line chart of average ice thickness for each location in the last hour"></canvas>
+          </div>
+        </div>
+        <div class="chart-box">
+          <h3>Average surface temperature (&deg;C)</h3>
+          <div class="chart-area">
+            <canvas id="surface-chart" role="img" aria-label="Line chart of average surface temperature for each location in the last hour"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Safe: ice 30 cm or more and surface -2 &deg;C or colder. Caution: ice 25 cm or more and surface 0 &deg;C or colder. Unsafe: all other conditions.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
